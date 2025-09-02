@@ -1,86 +1,60 @@
-# CodeIgniter User Management System
+# CodeIgniter 4 Framework
 
-A lightweight, production-ready user management system built with CodeIgniter 4.
+## What is CodeIgniter?
 
-## Features
+CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
+More information can be found at the [official site](https://codeigniter.com).
 
-- ✅ User Registration with validation
-- ✅ User Login with validation  
-- ✅ Admin User Management (Create, Edit, Delete)
-- ✅ Security Features (Session validation, Self-deletion prevention)
-- ✅ Modern UI/UX with responsive design
-- ✅ Comprehensive form validation (Client-side + Server-side)
-- ✅ Password show/hide toggle
-- ✅ Real-time validation feedback
+This repository holds the distributable version of the framework.
+It has been built from the
+[development repository](https://github.com/codeigniter4/CodeIgniter4).
 
-## Quick Start
+More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
 
-1. **Database Setup:**
-   ```sql
-   CREATE DATABASE ci_users;
-   ```
+You can read the [user guide](https://codeigniter.com/user_guide/)
+corresponding to the latest version of the framework.
 
-2. **Environment Configuration:**
-   - Copy `env` to `.env`
-   - Update database settings in `.env`:
-   ```
-   database.default.hostname = localhost
-   database.default.database = ci_users
-   database.default.username = root
-   database.default.password = 
-   ```
+## Important Change with index.php
 
-3. **Run Migrations:**
-   ```bash
-   php spark migrate
-   ```
+`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
+for better security and separation of components.
 
-4. **Start Development Server:**
-   ```bash
-   php spark serve
-   ```
+This means that you should configure your web server to "point" to your project's *public* folder, and
+not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
+framework are exposed.
 
-5. **Access the Application:**
-   - Register: `http://localhost:8080/register`
-   - Login: `http://localhost:8080/login`
-   - Users List: `http://localhost:8080/users` (after login)
+**Please** read the user guide for a better explanation of how CI4 works!
 
-## Project Structure
+## Repository Management
 
-```
-├── app/
-│   ├── Controllers/
-│   │   ├── BaseController.php
-│   │   └── UserController.php
-│   ├── Models/
-│   │   └── UserModel.php
-│   ├── Views/
-│   │   ├── login.php
-│   │   ├── register.php
-│   │   ├── users_list.php
-│   │   ├── create_user.php
-│   │   └── edit_user.php
-│   └── Database/Migrations/
-│       └── CreateUsersTable.php
-├── public/
-│   └── index.php
-└── system/ (CodeIgniter 4 Core)
-```
+We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
+We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
+FEATURE REQUESTS.
 
-## Requirements
+This repository is a "distribution" one, built by our release preparation script.
+Problems with it can be raised on our forum, or as issues in the main repository.
 
-- PHP 7.4 or higher
-- MySQL 5.7 or higher
-- CodeIgniter 4
+## Contributing
 
-## Security Features
+We welcome contributions from the community.
 
-- Password hashing with PHP's `password_hash()`
-- Session validation and user existence checks
-- Prevention of self-account deletion
-- CSRF protection
-- Input validation and sanitization
+Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
 
-## License
+## Server Requirements
 
-MIT License
+PHP version 8.1 or higher is required, with the following extensions installed:
+
+- [intl](http://php.net/manual/en/intl.requirements.php)
+- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+
+> [!WARNING]
+> - The end of life date for PHP 7.4 was November 28, 2022.
+> - The end of life date for PHP 8.0 was November 26, 2023.
+> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
+> - The end of life date for PHP 8.1 will be December 31, 2025.
+
+Additionally, make sure that the following extensions are enabled in your PHP:
+
+- json (enabled by default - don't turn it off)
+- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
+- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
